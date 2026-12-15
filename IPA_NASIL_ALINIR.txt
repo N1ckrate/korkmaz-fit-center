@@ -1,0 +1,69 @@
+====================================================================
+     KORKMAZ FIT CENTER - iPhone (.IPA) ALMA VE KURULUM REHBERİ
+====================================================================
+
+NOT: Apple'ın Xcode derleyicisi yalnızca macOS üzerinde çalıştığı için
+Windows bilgisayarda doğrudan .ipa üretilemez. Bunun yerine projenin
+içine sıfır kodlama gerektiren otomatik GitHub Actions (macOS bulut
+derleyici) eklendi:
+  -> .github/workflows/build_ipa.yml
+
+--------------------------------------------------------------------
+BÖLÜM 1: 2 TIKLA KorkmazFitCenter.ipa DOSYASINI İNDİRME (ÜCRETSİZ)
+--------------------------------------------------------------------
+1. GitHub'da (https://github.com) yeni bir depo (Repository) oluşturun
+   (Örn: korkmaz-fit-center — "Private" veya "Public" olabilir).
+2. Bu klasördeki tüm dosyaları GitHub deponuza yükleyin (push edin).
+   (Not: .github klasörünün yüklendiğinden emin olun!)
+3. GitHub deponuzda üst menüden "Actions" sekmesine tıklayın.
+4. Sol taraftan "Build Korkmaz Fit Center IPA" iş akışını seçin:
+   - Push yaptığınızda otomatik başlar; başlamazsa sağdaki
+     "Run workflow" -> yeşil "Run workflow" butonuna basın.
+5. Yaklaşık 5-8 dakika içinde yeşil tik işareti (✓) görünecektir.
+6. Tamamlanan çalışmanın içine girin, en alttaki "Artifacts"
+   bölümünden "KorkmazFitCenter-iOS-IPA" dosyasına tıklayıp indirin.
+7. İnen .zip dosyasını açtığınızda içinde doğrudan kurulum için hazır:
+      KorkmazFitCenter.ipa
+   dosyasını bulacaksınız.
+
+--------------------------------------------------------------------
+BÖLÜM 2: iPhone'A KURULUM (Sideloadly - EN KOLAY YÖNTEM, WINDOWS)
+--------------------------------------------------------------------
+1. Windows bilgisayarınıza Sideloadly indirin ve kurun:
+   https://sideloadly.io/
+   (Ayrıca iTunes'un Apple web sitesinden indirilen sürümü veya
+   Apple Devices kurulu olmalıdır.)
+2. iPhone'unuzu USB kablo ile bilgisayara bağlayın ve ekranda çıkan
+   "Bu Bilgisayara Güven" uyarısını onaylayın.
+3. Sideloadly uygulamasını açın:
+   - iDevice kısmında iPhone'unuzun göründüğünden emin olun.
+   - Sol üstteki "IPA" simgesine tıklayıp KorkmazFitCenter.ipa
+     dosyasını seçin (veya sürükleyip bırakın).
+   - "Apple ID" alanına kendi Apple hesabınızı yazın.
+   - "Start" butonuna basın (Apple şifreniz ve 2FA kodunuz istenebilir;
+     bu bilgi yalnızca Apple imzalama sunucusuna gider).
+4. "Done" yazdığında Korkmaz Fit Center ikonu iPhone ana ekranınıza
+   gelmiş olacaktır!
+
+5. İLK AÇILIŞ AYARI (Sadece 1 kez yapılır):
+   - iPhone -> Ayarlar -> Genel -> VPN ve Aygıt Yönetimi
+     -> Apple ID profilinize dokunun -> "Güven" (Trust) deyin.
+   - iOS 16 ve üzeri kullanıyorsanız:
+     Ayarlar -> Gizlilik ve Güvenlik -> En altta "Geliştirici Modu"nu
+     (Developer Mode) açıp telefonu yeniden başlatın.
+6. Artık uygulamayı bodrum katı spor salonlarında bile %100 internetsiz
+   kullanabilirsiniz!
+
+ALTERNATİF: AltStore (https://altstore.io/) kullanıyorsanız,
+KorkmazFitCenter.ipa dosyasını iPhone'a aktarıp AltStore -> My Apps
+-> (+) butonu ile doğrudan seçip yükleyebilirsiniz.
+
+--------------------------------------------------------------------
+BÖLÜM 3: WINDOWS'TA HEMEN TEST ETMEK İÇİN (YEREL WEB ÖNİZLEME)
+--------------------------------------------------------------------
+Uygulamanın yerel web derlemesi build/web klasöründe hazırdır.
+Hemen tarayıcıda açmak için bu klasörde şu komutu çalıştırabilirsiniz:
+  python -m http.server 8080 --directory build/web
+Ardından Chrome veya Edge'den şu adresi açın:
+  http://localhost:8080
+====================================================================

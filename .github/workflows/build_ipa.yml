@@ -1,0 +1,74 @@
+name: Build Korkmaz Fit Center IPA
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+jobs:
+  build-ios-ipa:
+    name: Build Unsigned iOS IPA (KorkmazFitCenter.ipa)
+    runs-on: macos-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter (Latest Stable)
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Verify Flutter & Xcode Environment
+        run: |
+          flutter --version
+          xcodebuild -version
+
+      - name: Install Dependencies
+        run: flutter pub get
+
+      - name: Static Analysis
+        run: flutter analyze --no-fatal-infos
+
+      - name: Run Unit & Widget Tests
+        run: flutter test
+
+      - name: Build iOS Release (Unsigned)
+        run: flutter build ios --release --no-codesign
+
+      - name: Package KorkmazFitCenter.ipa
+        run: |
+          set -euo pipefail
+          APP_PATH="build/ios/iphoneos/Runner.app"
+          if [ ! -d "$APP_PATH" ]; then
+            echo "ERROR: $APP_PATH not found!"
+            exit 1
+          fi
+
+          rm -rf build/ipa_staging KorkmazFitCenter.ipa
+          mkdir -p build/ipa_staging/Payload
+          cp -R "$APP_PATH" build/ipa_staging/Payload/Runner.app
+
+          cd build/ipa_staging
+          zip -r -9 ../../KorkmazFitCenter.ipa Payload
+          cd ../..
+
+          echo "=== Verifying IPA Archive Structure ==="
+          LISTING=$(unzip -l KorkmazFitCenter.ipa)
+          printf '%s\n' "$LISTING" | head -n 40 || true
+          printf '%s\n' "$LISTING" | grep -F "Payload/Runner.app/Info.plist"
+          printf '%s\n' "$LISTING" | grep -F "Payload/Runner.app/Runner"
+          ls -lh KorkmazFitCenter.ipa
+          echo "SUCCESS: KorkmazFitCenter.ipa verified and ready for Sideloadly / AltStore!"
+
+      - name: Upload KorkmazFitCenter.ipa Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: KorkmazFitCenter-iOS-IPA
+          path: KorkmazFitCenter.ipa
+          retention-days: 30
+          if-no-files-found: error
